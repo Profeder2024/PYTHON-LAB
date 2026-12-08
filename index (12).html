@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Apostila interativa de recuperação de Python para 8º e 9º anos. Crie uma figurinha digital usando Google Colab.">
+<title>Python Lab — Minha primeira figurinha</title>
+<style>
+:root{--navy:#173b62;--blue:#2563a6;--teal:#147d70;--ink:#1f2937;--muted:#64748b;--bg:#f3f6fa;--card:#fff;--line:#dce4ee;--gold:#f4bd50;--soft:#eaf3fb}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+a{color:#155da0}button{font:inherit;cursor:pointer}.wrap{max-width:1120px;margin:auto;padding:0 18px}
+header{background:linear-gradient(125deg,#123253,#235e91);color:#fff;padding:34px 0 28px}
+.hero{display:grid;grid-template-columns:1.3fr .7fr;gap:24px;align-items:center}.eyebrow{text-transform:uppercase;letter-spacing:.12em;font-size:.76rem;font-weight:800;color:#b9dcff}.hero h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.08;margin:8px 0 12px}.hero p{color:#e3eef8;max-width:650px;margin:0}.mascot{font-size:6rem;text-align:center;filter:drop-shadow(0 8px 12px #061c3355)}.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.pill{border:1px solid #ffffff55;border-radius:999px;padding:4px 11px;font-size:.82rem}
+.toolbar{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}.toolbar-in{display:flex;align-items:center;gap:12px;min-height:58px;flex-wrap:wrap}.progress{height:9px;background:#e7edf4;border-radius:99px;overflow:hidden;flex:1;min-width:120px}.progress span{display:block;height:100%;width:0;background:var(--teal);transition:width .2s}.progress-label{font-size:.85rem;color:var(--muted);white-space:nowrap}
+.layout{display:grid;grid-template-columns:250px minmax(0,1fr);gap:22px;padding-top:24px;padding-bottom:60px}.side{align-self:start;position:sticky;top:78px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}.side strong{display:block;margin:2px 8px 10px}.navbtn{display:flex;width:100%;text-align:left;gap:10px;align-items:center;border:0;background:transparent;border-radius:10px;padding:10px;color:var(--ink)}.navbtn:hover,.navbtn.active{background:var(--soft);color:var(--navy)}.navbtn .num{width:27px;height:27px;border-radius:8px;background:#edf1f5;display:grid;place-items:center;font-size:.8rem;font-weight:800}.navbtn.done .num{background:#d8f3e8;color:#126447}
+main{min-width:0}.panel{display:none;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,30px);box-shadow:0 5px 18px #1d35570a}.panel.active{display:block}.panel h2{color:var(--navy);font-size:1.65rem;line-height:1.2;margin:0 0 12px}.panel h3{color:#176b5b;margin:24px 0 8px;font-size:1.12rem}.lead{font-size:1.06rem;color:#435466}.callout{background:#eef6fc;border-left:4px solid var(--blue);padding:13px 15px;border-radius:8px;margin:16px 0}.warning{background:#fff7e6;border-left-color:#d18b12}.success{background:#eaf8f1;border-left-color:#16815c}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.mini{border:1px solid var(--line);border-radius:12px;padding:14px;background:#fff}.mini b{display:block;color:var(--navy)}.step{display:flex;gap:12px;align-items:flex-start;margin:14px 0}.stepnum{flex:none;background:var(--navy);color:#fff;border-radius:9px;width:32px;height:32px;display:grid;place-items:center;font-weight:800}
+pre{white-space:pre;overflow:auto;background:#111c2b;color:#e6f0fa;padding:16px;border-radius:12px;font: .82rem/1.55 ui-monospace,SFMono-Regular,Consolas,monospace;margin:10px 0 8px;tab-size:4}.codehead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:18px}.codehead b{color:var(--navy)}.copy{border:1px solid #cbd6e2;background:#fff;color:#23415f;border-radius:8px;padding:6px 11px;font-size:.82rem}.copy:hover{background:#edf5fc}.hint{font-size:.86rem;color:var(--muted)}
+.btnrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}.primary,.secondary{border:0;border-radius:10px;padding:10px 16px;font-weight:750}.primary{background:var(--blue);color:#fff}.primary:hover{background:#174f87}.secondary{background:#eaf0f6;color:#23415f}.external{display:inline-block;text-decoration:none;background:#147d70;color:white;border-radius:10px;padding:11px 16px;font-weight:750}
+label.q{display:block;padding:10px 12px;border:1px solid var(--line);border-radius:10px;margin:8px 0;cursor:pointer}label.q:hover{background:#f7fafc}input[type=radio]{margin-right:8px}.feedback{font-weight:700;margin-top:8px}.task{display:flex;gap:10px;align-items:flex-start;padding:8px 0}.task input{margin-top:6px;transform:scale(1.15)}.table{width:100%;border-collapse:collapse;margin:12px 0}.table th,.table td{border:1px solid var(--line);padding:9px;text-align:left;vertical-align:top}.table th{background:#edf4fa;color:var(--navy)}
+footer{padding:24px 0;color:var(--muted);font-size:.85rem;text-align:center}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.side{position:static;display:flex;overflow:auto;gap:4px;padding:8px}.side strong{display:none}.navbtn{width:auto;white-space:nowrap}.navbtn .num{width:24px;height:24px}.hero{grid-template-columns:1fr}.mascot{display:none}}
+@media(max-width:560px){.grid2{grid-template-columns:1fr}.toolbar-in{padding-top:8px;padding-bottom:8px}.panel{padding:17px}.progress-label{font-size:.75rem}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap hero">
+  <div>
+   <div class="eyebrow">Apostila interativa • Recuperação de aprendizagem</div>
+   <h1>PYTHON LAB<br>Minha primeira figurinha</h1>
+   <p>Aprenda como o Python usa bibliotecas para importar uma foto, remover o fundo, adicionar uma frase e criar sua própria figurinha digital.</p>
+   <div class="pills"><span class="pill">8º e 9º anos</span><span class="pill">50 minutos</span><span class="pill">Google Colab</span><span class="pill">Sem cadastro nesta apostila</span></div>
+  </div>
+  <div class="mascot" aria-hidden="true">🤖</div>
+ </div>
+</header>
+<div class="toolbar"><div class="wrap toolbar-in">
+ <span class="progress-label" id="progressText">Progresso: 0 de 7 etapas</span>
+ <div class="progress" aria-label="Progresso da apostila"><span id="progressBar"></span></div>
+ <button class="copy" id="resetProgress" type="button">Reiniciar progresso</button>
+</div></div>
+<div class="wrap layout">
+ <nav class="side" aria-label="Etapas da apostila">
+  <strong>Sua jornada</strong>
+  <button class="navbtn active" data-page="0"><span class="num">1</span> Comece aqui</button>
+  <button class="navbtn" data-page="1"><span class="num">2</span> Python e bibliotecas</button>
+  <button class="navbtn" data-page="2"><span class="num">3</span> Abrir o Colab</button>
+  <button class="navbtn" data-page="3"><span class="num">4</span> Preparar ferramentas</button>
+  <button class="navbtn" data-page="4"><span class="num">5</span> Criar figurinha</button>
+  <button class="navbtn" data-page="5"><span class="num">6</span> Desafios</button>
+  <button class="navbtn" data-page="6"><span class="num">7</span> Verificar aprendizagem</button>
+ </nav>
+ <main>
+  <section class="panel active" data-panel="0">
+   <h2>Bem-vindo(a) ao laboratório!</h2>
+   <p class="lead">Seu desafio é criar uma figurinha digital com uma imagem escolhida por você.</p>
+   <div class="callout"><b>O que você vai produzir?</b><br>Uma imagem PNG com o fundo removido e uma frase personalizada. Você vai usar Python no Google Colab, que funciona no navegador.</div>
+   <div class="grid2">
+    <div class="mini"><b>🧠 Aprender</b>Comandos, variáveis, sequência de instruções e bibliotecas.</div>
+    <div class="mini"><b>🛠️ Construir</b>Importar foto, remover fundo, escrever e salvar.</div>
+   </div>
+   <h3>Antes de começar</h3>
+   <p>Você precisa de um computador com internet, navegador atualizado e uma imagem salva no computador. Pode ser um animal, objeto, desenho ou personagem. Evite usar foto pessoal sem autorização.</p>
+   <div class="callout warning"><b>Atenção:</b> a apostila não pede cadastro. O Google Colab pode solicitar que você entre em uma conta Google para criar e executar seu notebook.</div>
+   <label class="task"><input type="checkbox" class="donebox" data-task="0"> Li o desafio e separei uma imagem para usar.</label>
+   <div class="btnrow"><button class="primary next">Começar missão 1 →</button></div>
+  </section>
+
+  <section class="panel" data-panel="1">
+   <h2>Missão 1 — Quem faz o quê?</h2>
+   <p>Imagine que o Google Colab é uma oficina. Python é a linguagem que usamos para dar instruções. As bibliotecas são conjuntos de ferramentas que acrescentam funcionalidades.</p>
+   <div class="grid2">
+    <div class="mini"><b>Google Colab</b>É o ambiente online onde escrevemos e executamos nosso código.</div>
+    <div class="mini"><b>Python</b>É a linguagem de programação usada para dar instruções ao computador.</div>
+    <div class="mini"><b>Pillow (PIL)</b>Abre, edita, desenha e salva imagens.</div>
+    <div class="mini"><b>rembg</b>Ajuda a identificar o objeto e remover o fundo da imagem.</div>
+    <div class="mini"><b>google.colab.files</b>Permite enviar arquivos ao Colab e baixar o resultado.</div>
+    <div class="mini"><b>pip</b>É uma ferramenta usada para instalar pacotes Python.</div>
+   </div>
+   <div class="callout"><b>Ideia principal:</b> o Colab é o ambiente, Python é a linguagem e as bibliotecas ampliam as ferramentas disponíveis para o programa.</div>
+   <h3>Primeiro comando</h3>
+   <pre><code>print("Olá, turma!")
+nome = "Meu nome"
+print(nome)</code></pre>
+   <p><code>print()</code> mostra uma informação. <code>nome</code> é uma variável que guarda um valor. Troque “Meu nome” pelo seu nome quando estiver no Colab.</p>
+   <label class="task"><input type="checkbox" class="donebox" data-task="1"> Consigo explicar a diferença entre Colab, Python e biblioteca.</label>
+   <div class="btnrow"><button class="secondary prev">← Voltar</button><button class="primary next">Próxima missão →</button></div>
+  </section>
+
+  <section class="panel" data-panel="2">
+   <h2>Missão 2 — Abrir o Google Colab</h2>
+   <p>O Google Colab organiza o trabalho em blocos chamados <b>células</b>. Cada célula pode conter código Python. Para executar, clique no botão ▶ ao lado da célula ou use Shift + Enter.</p>
+   <div class="callout success"><b>Abra o Colab em outra aba:</b><br><a class="external" href="https://colab.research.google.com/" target="_blank" rel="noopener">Abrir Google Colab ↗</a></div>
+   <ol>
+    <li>Escolha <b>Novo notebook</b>.</li>
+    <li>Você verá uma célula de código.</li>
+    <li>Digite o primeiro comando e clique em executar.</li>
+    <li>Para adicionar outra célula, clique em <b>+ Código</b>.</li>
+   </ol>
+   <div class="codehead"><b>Experimente no Colab</b><button class="copy" data-copy="print(&quot;Olá, mundo!&quot;)\nprint(&quot;Estou aprendendo Python!&quot;)">Copiar código</button></div>
+   <pre><code>print("Olá, mundo!")
+print("Estou aprendendo Python!")</code></pre>
+   <label class="task"><input type="checkbox" class="donebox" data-task="2"> Abri um notebook e executei meu primeiro comando.</label>
+   <div class="btnrow"><button class="secondary prev">← Voltar</button><button class="primary next">Preparar ferramentas →</button></div>
+  </section>
+
+  <section class="panel" data-panel="3">
+   <h2>Missão 3 — Adicionar bibliotecas</h2>
+   <p>O ambiente do Colab não vem com todas as ferramentas especializadas instaladas. Vamos instalar duas bibliotecas externas: Pillow e rembg.</p>
+   <div class="codehead"><b>Célula 1 — Instalar</b><button class="copy" data-copy="!pip -q install pillow rembg">Copiar código</button></div>
+   <pre><code>!pip -q install pillow rembg</code></pre>
+   <p class="hint">O ponto de exclamação permite executar um comando do sistema no notebook. A instalação precisa de internet e pode levar alguns minutos.</p>
+   <div class="codehead"><b>Célula 2 — Importar ferramentas</b><button class="copy" data-copy="from PIL import Image, ImageDraw, ImageFont\nfrom rembg import remove\nfrom google.colab import files\nfrom io import BytesIO\n\nprint(&quot;Ferramentas carregadas!&quot;)">Copiar código</button></div>
+   <pre><code>from PIL import Image, ImageDraw, ImageFont
+from rembg import remove
+from google.colab import files
+from io import BytesIO
+
+print("Ferramentas carregadas!")</code></pre>
+   <div class="callout"><b>O que significa import?</b><br>É trazer para o código uma ferramenta que queremos utilizar. <code>ImageDraw</code> permite escrever na imagem; <code>remove</code> remove o fundo; <code>files</code> permite enviar e baixar arquivos.</div>
+   <div class="callout warning"><b>Se aparecer erro de importação após instalar:</b> no Colab, escolha Ambiente de execução → Reiniciar sessão e execute novamente as células, começando pela célula de importação. Se necessário, execute a instalação outra vez.</div>
+   <label class="task"><input type="checkbox" class="donebox" data-task="3"> Instalei e importei as bibliotecas.</label>
+   <div class="btnrow"><button class="secondary prev">← Voltar</button><button class="primary next">Criar figurinha →</button></div>
+  </section>
+
+  <section class="panel" data-panel="4">
+   <h2>Missão 4 — Criar sua figurinha</h2>
+   <p>Agora vamos executar o programa por partes. Copie cada bloco para uma célula separada no Colab e execute na ordem.</p>
+   <div class="callout warning"><b>Importante:</b> a instalação da biblioteca rembg pode demorar e o processamento depende da conexão e dos recursos disponíveis no Colab. A remoção automática pode não ficar perfeita em todas as fotos.</div>
+   <div class="codehead"><b>Célula 3 — Importar uma foto</b><button class="copy" data-copy="print(&quot;Escolha uma imagem do computador:&quot;)\narquivo = files.upload()\nnome_foto = next(iter(arquivo))\nfoto = Image.open(BytesIO(arquivo[nome_foto])).convert(&quot;RGBA&quot;)\ndisplay(foto)">Copiar código</button></div>
+   <pre><code>print("Escolha uma imagem do computador:")
+arquivo = files.upload()
+nome_foto = next(iter(arquivo))
+foto = Image.open(
+    BytesIO(arquivo[nome_foto])
+).convert("RGBA")
+display(foto)</code></pre>
+   <p class="hint">A janela de arquivos aparecerá. Escolha uma imagem. <code>files.upload()</code> faz o envio e <code>Image.open()</code> abre a imagem.</p>
+   <div class="codehead"><b>Célula 4 — Remover o fundo</b><button class="copy" data-copy="figurinha = remove(foto)\nfigurinha = figurinha.convert(&quot;RGBA&quot;)\ndisplay(figurinha)">Copiar código</button></div>
+   <pre><code>figurinha = remove(foto)
+figurinha = figurinha.convert("RGBA")
+display(figurinha)</code></pre>
+   <p class="hint"><code>remove()</code> é a função da biblioteca rembg que tenta separar o objeto principal do fundo.</p>
+   <div class="codehead"><b>Célula 5 — Adicionar texto</b><button class="copy" data-copy="desenho = ImageDraw.Draw(figurinha)\nfrase = &quot;EU APRENDI PYTHON!&quot;\ntry:\n    fonte = ImageFont.truetype(&quot;/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf&quot;, 32)\nexcept:\n    fonte = ImageFont.load_default()\ncaixa = desenho.textbbox((0, 0), frase, font=fonte)\nlargura = caixa[2] - caixa[0]\nx = max(0, (figurinha.width - largura) // 2)\ny = max(0, figurinha.height - 55)\ndesenho.text((x, y), frase, font=fonte, fill=&quot;blue&quot;, stroke_width=2, stroke_fill=&quot;white&quot;)\ndisplay(figurinha)">Copiar código</button></div>
+   <pre><code>desenho = ImageDraw.Draw(figurinha)
+frase = "EU APRENDI PYTHON!"
+
+try:
+    fonte = ImageFont.truetype(
+        "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 32
+    )
+except:
+    fonte = ImageFont.load_default()
+
+caixa = desenho.textbbox((0, 0), frase, font=fonte)
+largura = caixa[2] - caixa[0]
+x = max(0, (figurinha.width - largura) // 2)
+y = max(0, figurinha.height - 55)
+
+desenho.text(
+    (x, y), frase, font=fonte, fill="blue",
+    stroke_width=2, stroke_fill="white"
+)
+display(figurinha)</code></pre>
+   <p class="hint"><code>ImageDraw</code> escreve na imagem. A variável <code>frase</code> guarda o texto. <code>fill</code> define a cor da letra. Experimente trocar a frase e a cor.</p>
+   <div class="codehead"><b>Célula 6 — Salvar e baixar</b><button class="copy" data-copy="figurinha.save(&quot;minha_figurinha.png&quot;)\nfiles.download(&quot;minha_figurinha.png&quot;)\nprint(&quot;Figurinha salva!&quot;)">Copiar código</button></div>
+   <pre><code>figurinha.save("minha_figurinha.png")
+files.download("minha_figurinha.png")
+print("Figurinha salva!")</code></pre>
+   <div class="callout success"><b>Missão cumprida!</b><br>O arquivo PNG será baixado para o computador. PNG pode preservar a transparência do fundo.</div>
+   <label class="task"><input type="checkbox" class="donebox" data-task="4"> Importei a foto, removi o fundo, escrevi uma frase e baixei a figurinha.</label>
+   <div class="btnrow"><button class="secondary prev">← Voltar</button><button class="primary next">Ir aos desafios →</button></div>
+  </section>
+
+  <section class="panel" data-panel="5">
+   <h2>Missão 5 — Desafios de personalização</h2>
+   <p>Volte à célula de texto no Colab e modifique o programa. Depois execute novamente a célula do texto e a célula de salvar.</p>
+   <div class="grid2">
+    <div class="mini"><b>Desafio A — Frase</b>Troque “EU APRENDI PYTHON!” por uma frase criada por você.</div>
+    <div class="mini"><b>Desafio B — Cor</b>Troque <code>fill="blue"</code> por <code>fill="red"</code>, <code>"green"</code>, <code>"purple"</code> ou <code>"orange"</code>.</div>
+    <div class="mini"><b>Desafio C — Tamanho</b>Na linha da fonte, troque o número 32 por 24 ou 40.</div>
+    <div class="mini"><b>Desafio D — Explique</b>Explique o que aconteceria se você mudasse o valor da variável <code>frase</code>.</div>
+   </div>
+   <h3>Meu plano de personalização</h3>
+   <p>Minha frase será: ______________________________________________</p>
+   <p>A cor que escolhi: ______________________________________________</p>
+   <p>O que modifiquei no código: _____________________________________</p>
+   <label class="task"><input type="checkbox" class="donebox" data-task="5"> Modifiquei pelo menos duas partes do código e observei o resultado.</label>
+   <div class="btnrow"><button class="secondary prev">← Voltar</button><button class="primary next">Verificar o que aprendi →</button></div>
+  </section>
+
+  <section class="panel" data-panel="6">
+   <h2>Missão 6 — Verifique sua aprendizagem</h2>
+   <p>Responda às perguntas. Escolha uma alternativa e clique em “Conferir respostas”.</p>
+   <form id="quiz">
+    <div class="quizq"><b>1. O que é o Google Colab?</b>
+     <label class="q"><input type="radio" name="q1" value="a"> Uma linguagem de programação.</label>
+     <label class="q"><input type="radio" name="q1" value="b"> Um ambiente online para escrever e executar código.</label>
+     <label class="q"><input type="radio" name="q1" value="c"> Uma biblioteca que remove fundos.</label>
+    </div>
+    <div class="quizq"><b>2. Para que serve <code>print()</code>?</b>
+     <label class="q"><input type="radio" name="q2" value="a"> Mostrar uma informação na tela.</label>
+     <label class="q"><input type="radio" name="q2" value="b"> Instalar uma biblioteca.</label>
+     <label class="q"><input type="radio" name="q2" value="c"> Apagar o fundo de uma foto.</label>
+    </div>
+    <div class="quizq"><b>3. Qual biblioteca usamos para ajudar a remover o fundo?</b>
+     <label class="q"><input type="radio" name="q3" value="a"> Pillow.</label>
+     <label class="q"><input type="radio" name="q3" value="b"> rembg.</label>
+     <label class="q"><input type="radio" name="q3" value="c"> print.</label>
+    </div>
+    <div class="quizq"><b>4. O que é uma variável?</b>
+     <label class="q"><input type="radio" name="q4" value="a"> Um espaço identificado por um nome que guarda um valor.</label>
+     <label class="q"><input type="radio" name="q4" value="b"> Um tipo de computador.</label>
+     <label class="q"><input type="radio" name="q4" value="c"> Um botão do Colab.</label>
+    </div>
+    <div class="quizq"><b>5. Qual formato pode preservar a transparência?</b>
+     <label class="q"><input type="radio" name="q5" value="a"> TXT.</label>
+     <label class="q"><input type="radio" name="q5" value="b"> MP3.</label>
+     <label class="q"><input type="radio" name="q5" value="c"> PNG.</label>
+    </div>
+    <button class="primary" type="submit">Conferir respostas</button>
+    <div id="quizResult" class="feedback" aria-live="polite"></div>
+   </form>
+   <h3>Autoavaliação</h3>
+   <label class="task"><input type="checkbox" class="donebox" data-task="6"> Consegui explicar o que cada biblioteca faz.</label>
+   <p>O que foi mais fácil? ______________________________________________</p>
+   <p>O que preciso praticar mais? ______________________________________</p>
+   <div class="callout success"><b>Parabéns!</b><br>Programar é dar instruções ao computador, testar, observar o resultado e melhorar o código. As bibliotecas ampliam o que conseguimos fazer com Python.</div>
+   <div class="btnrow"><button class="secondary prev">← Voltar</button><button class="primary" id="printPage" type="button">Imprimir / Salvar esta apostila</button></div>
+  </section>
+ </main>
+</div>
+<footer><div class="wrap">Apostila de recuperação • Programação e Python • 8º e 9º anos<br>Material didático para uso escolar. O progresso fica salvo apenas neste navegador, neste dispositivo.</div></footer>
+<script>
+(function(){
+ const panels=[...document.querySelectorAll('.panel')], nav=[...document.querySelectorAll('.navbtn')];
+ let current=0;
+ const KEY='pythonLabFigurinhaProgressV1';
+ let done={};
+ try{done=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){done={}}
+ function show(i){current=Math.max(0,Math.min(panels.length-1,i));panels.forEach((p,n)=>p.classList.toggle('active',n===current));nav.forEach((b,n)=>b.classList.toggle('active',n===current));window.scrollTo({top:0,behavior:'smooth'});}
+ function update(){let count=Object.values(done).filter(Boolean).length;document.getElementById('progressText').textContent=`Progresso: ${count} de 7 etapas`;document.getElementById('progressBar').style.width=(count/7*100)+'%';nav.forEach((b,i)=>b.classList.toggle('done',!!done[i]));}
+ nav.forEach(b=>b.addEventListener('click',()=>show(Number(b.dataset.page))));
+ document.querySelectorAll('.next').forEach(b=>b.addEventListener('click',()=>{done[current]=true;save();show(current+1)}));
+ document.querySelectorAll('.prev').forEach(b=>b.addEventListener('click',()=>show(current-1)));
+ function save(){localStorage.setItem(KEY,JSON.stringify(done));update()}
+ document.querySelectorAll('.donebox').forEach(box=>{box.checked=!!done[box.dataset.task];box.addEventListener('change',()=>{done[box.dataset.task]=box.checked;save()})});
+ document.getElementById('resetProgress').addEventListener('click',()=>{if(confirm('Deseja reiniciar o progresso desta apostila neste navegador?')){done={};document.querySelectorAll('.donebox').forEach(x=>x.checked=false);save();show(0)}});
+ document.querySelectorAll('[data-copy]').forEach(btn=>btn.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(btn.dataset.copy);btn.textContent='Copiado!';setTimeout(()=>btn.textContent='Copiar código',1400)}catch(e){btn.textContent='Selecione o código manualmente';}}));
+ document.getElementById('quiz').addEventListener('submit',e=>{e.preventDefault();const ans={q1:'b',q2:'a',q3:'b',q4:'a',q5:'c'};let score=0;for(const k in ans){if(document.querySelector(`input[name="${k}"]:checked`)?.value===ans[k])score++}const el=document.getElementById('quizResult');el.textContent=`Você acertou ${score} de 5 questões.`+(score===5?' Excelente trabalho!':' Revise as missões e tente novamente.');el.style.color=score>=4?'#147d50':'#9a5b08';});
+ document.getElementById('printPage').addEventListener('click',()=>window.print());
+ update();
+})();
+</script>
+</body>
+</html>
